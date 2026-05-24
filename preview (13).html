@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZemTech Solutions Proposal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#eef5ff;
+color:#222;
+overflow-x:hidden;
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0px);}
+}
+
+@keyframes fadeUp{
+0%{
+opacity:0;
+transform:translateY(60px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+background:rgba(0,31,77,0.75);
+backdrop-filter:blur(12px);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:white;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.4s;
+}
+
+nav ul li a:hover{
+color:#ffcc00;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,31,77,0.88),rgba(0,89,179,0.85)),
+url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1600&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+overflow:hidden;
+}
+
+.hero-content{
+max-width:950px;
+color:white;
+animation:fadeUp 1.2s ease;
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:78px;
+font-weight:800;
+line-height:1.2;
+margin-bottom:25px;
+text-shadow:0 8px 30px rgba(0,0,0,0.35);
+}
+
+.hero p{
+font-size:24px;
+line-height:1.9;
+margin-bottom:40px;
+opacity:0.95;
+}
+
+.hero-btn{
+display:inline-block;
+padding:18px 45px;
+background:white;
+color:#0059b3;
+text-decoration:none;
+border-radius:60px;
+font-weight:600;
+font-size:18px;
+position:relative;
+overflow:hidden;
+transition:0.5s;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+.hero-btn:hover{
+transform:translateY(-6px);
+}
+
+.hero-btn::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.4);
+transform:skewX(35deg);
+transition:0.7s;
+}
+
+.hero-btn:hover::before{
+left:120%;
+}
+
+/* FLOATING SHAPES */
+
+.floating-shape{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.08);
+animation:float 6s ease-in-out infinite;
+}
+
+.shape1{
+width:260px;
+height:260px;
+top:8%;
+left:5%;
+}
+
+.shape2{
+width:180px;
+height:180px;
+bottom:10%;
+right:8%;
+animation-delay:2s;
+}
+
+.shape3{
+width:120px;
+height:120px;
+top:25%;
+right:20%;
+animation-delay:4s;
+}
+
+/* SECTION */
+
+section{
+padding:110px 10%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-size:52px;
+color:#003366;
+margin-bottom:20px;
+}
+
+.section-title p{
+max-width:850px;
+margin:auto;
+line-height:2;
+font-size:18px;
+color:#666;
+}
+
+/* CARDS */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px;
+}
+
+.card{
+background:white;
+padding:45px 35px;
+border-radius:30px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+border-top:6px solid #0059b3;
+transition:0.5s;
+opacity:0;
+transform:translateY(50px);
+}
+
+.card.active{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-15px) scale(1.03);
+box-shadow:0 25px 60px rgba(0,0,0,0.15);
+}
+
+.card h3{
+font-size:28px;
+color:#003366;
+margin-bottom:18px;
+}
+
+.card p{
+line-height:1.9;
+color:#666;
+}
+
+/* STATS */
+
+.stats{
+background:
+linear-gradient(rgba(0,31,77,0.92),rgba(0,89,179,0.92)),
+url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+border-radius:40px;
+margin:0 5%;
+color:white;
+}
+
+.stat-box{
+background:rgba(255,255,255,0.08);
+padding:40px 20px;
+border-radius:25px;
+text-align:center;
+backdrop-filter:blur(10px);
+transition:0.5s;
+}
+
+.stat-box:hover{
+transform:translateY(-10px);
+}
+
+.stat-box h2{
+font-size:60px;
+color:#ffcc00;
+margin-bottom:10px;
+}
+
+/* PRICING */
+
+.pricing-card{
+background:white;
+padding:55px 35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+transition:0.5s;
+position:relative;
+overflow:hidden;
+}
+
+.pricing-card:hover{
+transform:translateY(-12px);
+}
+
+.popular{
+border:3px solid #0059b3;
+transform:scale(1.05);
+}
+
+.ribbon{
+position:absolute;
+top:20px;
+right:-35px;
+background:#ffcc00;
+padding:8px 40px;
+transform:rotate(45deg);
+font-size:13px;
+font-weight:700;
+}
+
+.price{
+font-size:58px;
+font-weight:700;
+color:#0059b3;
+margin-bottom:30px;
+}
+
+.pricing-card ul{
+list-style:none;
+padding:0;
+}
+
+.pricing-card ul li{
+padding:15px 0;
+border-bottom:1px solid #eee;
+color:#666;
+}
+
+/* WEBSITE PACKAGE */
+
+.website-package{
+background:
+linear-gradient(rgba(0,31,77,0.9),rgba(0,89,179,0.9)),
+url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+padding:80px 40px;
+border-radius:35px;
+text-align:center;
+color:white;
+margin-top:90px;
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+}
+
+.website-package h2{
+font-size:52px;
+margin-bottom:20px;
+}
+
+.website-package p{
+font-size:18px;
+line-height:2;
+max-width:850px;
+margin:auto;
+}
+
+.website-price{
+margin-top:35px;
+font-size:40px;
+font-weight:700;
+}
+
+.website-price span{
+color:#ffcc00;
+font-size:58px;
+}
+
+/* PROFILE */
+
+.profile-card{
+background:linear-gradient(135deg,#ffffff,#f4f8ff);
+padding:75px 45px;
+border-radius:35px;
+max-width:950px;
+margin:auto;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,0.1);
+border-top:6px solid #0059b3;
+transition:0.5s;
+}
+
+.profile-card:hover{
+transform:translateY(-10px);
+}
+
+.profile-card h2{
+font-size:55px;
+color:#003366;
+margin-bottom:25px;
+}
+
+.profile-card p{
+font-size:18px;
+line-height:2.1;
+color:#666;
+}
+
+/* FOOTER */
+
+footer{
+background:#001f4d;
+color:white;
+text-align:center;
+padding:45px 10%;
+}
+
+footer h3{
+font-size:34px;
+margin-bottom:10px;
+}
+
+footer p{
+opacity:0.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+.hero h1{
+font-size:56px;
+}
+
+.section-title h2{
+font-size:42px;
+}
+
+}
+
+@media(max-width:768px){
+
+nav{
+padding:18px 6%;
+}
+
+nav ul{
+display:none;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.section-title h2{
+font-size:34px;
+}
+
+.section-title p{
+font-size:16px;
+}
+
+.profile-card h2{
+font-size:40px;
+}
+
+.price{
+font-size:46px;
+}
+
+.website-package h2{
+font-size:38px;
+}
+
+.website-price span{
+font-size:44px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+ZemTech Solutions
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="floating-shape shape1"></div>
+<div class="floating-shape shape2"></div>
+<div class="floating-shape shape3"></div>
+
+<div class="hero-content">
+
+<h1>
+Social Media Marketing Proposal
+</h1>
+
+<p>
+Professional Digital Marketing Solutions For Educational Institutes
+</p>
+
+<a href="#services" class="hero-btn">
+Explore Proposal
+</a>
+
+</div>
+
+</section>
+
+<!-- OVERVIEW SECTION -->
+
+<section style="
+padding:110px 10%;
+background:#f7fbff;
+position:relative;
+overflow:hidden;
+">
+
+<!-- BACKGROUND CIRCLES -->
+
+<div style="
+position:absolute;
+width:320px;
+height:320px;
+background:rgba(0,89,179,0.05);
+border-radius:50%;
+top:-120px;
+left:-100px;
+"></div>
+
+<div style="
+position:absolute;
+width:220px;
+height:220px;
+background:rgba(255,204,0,0.08);
+border-radius:50%;
+bottom:-80px;
+right:-60px;
+"></div>
+
+<!-- CONTENT BOX -->
+
+<div style="
+max-width:1200px;
+margin:auto;
+background:white;
+padding:70px 60px;
+border-radius:35px;
+box-shadow:0 20px 60px rgba(0,0,0,0.08);
+position:relative;
+z-index:2;
+border-top:6px solid #0059b3;
+">
+
+<!-- HEADING -->
+
+<h2 style="
+font-size:52px;
+color:#003366;
+text-align:center;
+margin-bottom:35px;
+font-weight:700;
+">
+
+Overview
+
+</h2>
+
+<!-- TEXT -->
+
+<p style="
+font-size:18px;
+line-height:2.2;
+color:#555;
+text-align:justify;
+">
+
+At ZemTech Solutions, our mission is to help educational institutes establish a powerful digital presence and connect effectively with students, parents, and the wider community through modern marketing strategies and innovative branding solutions.
+
+In today’s digital era, social media platforms have become one of the most influential tools for educational growth, student engagement, admissions, and institutional branding. A professionally managed online presence not only increases visibility but also builds trust, credibility, and long-term recognition among potential students and parents.
+
+</p>
+
+</div>
+
+</section>
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="section-title">
+
+<h2>
+Services We Offer
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card reveal">
+<h3>Social Media Management</h3>
+<p>Professional Facebook & Instagram management for educational institutes.</p>
+</div>
+
+<div class="card reveal">
+<h3>Graphic Designing</h3>
+<p>Creative social media posts, banners, carousels and admission campaigns.</p>
+</div>
+
+<div class="card reveal">
+<h3>Video Editing</h3>
+<p>Professional reels and promotional video editing services.</p>
+</div>
+
+<div class="card reveal">
+<h3>Organic Marketing</h3>
+<p>Promotion through local groups for maximum engagement and reach.</p>
+</div>
+
+<div class="card reveal">
+<h3>Paid Advertising</h3>
+<p>Facebook & Instagram paid advertising campaigns for admissions.</p>
+</div>
+
+<div class="card reveal">
+<h3>Monthly Reporting</h3>
+<p>Complete monthly analytics and performance reporting.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="section-title">
+
+<h2 style="color:white;">
+Expected Results
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="stat-box">
+<h2 class="counter">100%</h2>
+<p>Online Reach</p>
+</div>
+
+<div class="stat-box">
+<h2 class="counter">70%</h2>
+<p>More Admissions</p>
+</div>
+
+<div class="stat-box">
+<h2 class="counter">95%</h2>
+<p>Brand Visibility</p>
+</div>
+
+<div class="stat-box">
+<h2>24/7</h2>
+<p>Digital Presence</p>
+</div>
+
+
+
+<div class="stat-box">
+<h2 class="counter">85%</h2>
+<p>Student Engagement</p>
+</div>
+
+
+<div class="stat-box">
+<h2 class="counter">90%</h2>
+<p>Lead Generation</p>
+</div>
+
+</div>
+
+</section>
+<!-- PRICING -->
+
+<section id="pricing">
+
+<div class="section-title">
+
+<h2>
+Pricing Plans
+</h2>
+
+<p>
+Affordable digital marketing packages for educational institutes.
+</p>
+
+</div>
+
+<div class="grid">
+
+<!-- BASIC -->
+
+<div class="pricing-card">
+
+<h3 style="font-size:32px;color:#003366;margin-bottom:20px;">
+Basic Plan
+</h3>
+
+<div class="price">
+Rs. 15,000
+</div>
+
+<ul>
+
+<li>20 Social Media Posts</li>
+<li>2 Reels / Videos</li>
+<li>Facebook & Instagram Setup</li>
+<li>Organic Marketing</li>
+<li>Monthly Reporting</li>
+
+</ul>
+
+</div>
+
+<!-- STANDARD -->
+
+<div class="pricing-card popular">
+
+<div class="ribbon">
+Popular
+</div>
+
+<h3 style="font-size:32px;color:#003366;margin-bottom:20px;">
+Standard Plan
+</h3>
+
+<div class="price">
+Rs. 20,000
+</div>
+
+<ul>
+
+<li>30 Social Media Posts</li>
+<li>4 Reels / Videos</li>
+<li>Paid Ads Management</li>
+<li>Organic Group Sharing</li>
+<li>Monthly Performance Report</li>
+
+</ul>
+
+</div>
+
+<!-- PREMIUM -->
+
+<div class="pricing-card">
+
+<h3 style="font-size:32px;color:#003366;margin-bottom:20px;">
+Premium Plan
+</h3>
+
+<div class="price">
+Rs. 25,000
+</div>
+
+<ul>
+
+<li>40 Social Media Posts</li>
+<li>Advanced Ads Strategy</li>
+<li>Branding & Creative Direction</li>
+<li>Daily Posting Strategy</li>
+<li>6 Reels / Videos</li>
+<li>Weekly Reporting</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- WEBSITE PACKAGE -->
+
+<div class="website-package">
+
+<h2>
+Website Development Package
+</h2>
+
+<p>
+Professional educational institute website with responsive design, admission forms, image galleries, SEO optimization and complete branding.
+</p>
+
+<div class="website-price">
+Website Charges:
+<span>
+Rs. 20,000 
+<br>Excluding Domain & Hosting
+</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section id="contact">
+
+<div class="profile-card">
+
+<h2>
+Muhammad Riaz
+</h2>
+
+<p>
+
+Founder & CEO — ZemTech Solutions
+
+<br><br>
+
+Digital Marketing Specialist | Social Media Manager | Branding Expert
+
+<br><br>
+
+Specialized in Social Media Marketing,
+Graphic Designing,
+Website Development,
+SEO,
+Branding &
+Digital Growth Strategies.
+
+<br><br>
+
+📞 0344314375
+
+<br>
+
+📧 mriaztda10@gmail.com
+
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>
+ZemTech Solutions
+</h3>
+
+<p>
+Learn • Create • Innovate
+</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* SCROLL REVEAL */
+
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+
+reveals.forEach((el) => {
+
+const windowHeight = window.innerHeight;
+const elementTop = el.getBoundingClientRect().top;
+const revealPoint = 100;
+
+if(elementTop < windowHeight - revealPoint){
+el.classList.add('active');
+}
+
+});
+
+});
+
+
+/* COUNTER ANIMATION */
+
+const counters = document.querySelectorAll('.counter');
+
+
+</script>
+
+</body>
+</html>
